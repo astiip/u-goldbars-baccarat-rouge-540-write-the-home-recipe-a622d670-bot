@@ -41,6 +41,10 @@ def main():
     # Read back and check the gate limits before calling it done.
     assert path.read_text(encoding="utf-8") == RECIPE
     assert 1 <= len(RECIPE) <= 1000
+    # The weighed parts must still add up to the round ten grams.
+    parts = [2.00, 2.00, 1.50, 1.20, 0.50, 0.50, 0.40, 0.30,
+             0.10, 0.05, 1.45]
+    assert abs(sum(parts) - 10.00) < 1e-9
 
 
 if __name__ == "__main__":
